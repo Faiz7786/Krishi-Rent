@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login - KrishiRent Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Base + Auth styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body class="auth-body">
+  <div id="toast-container"></div>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <i class="fa-solid fa-seedling"></i>
+        <span>KrishiRent</span>
+      </div>
+      <h1>Welcome, Farmer 👋</h1>
+      <p class="auth-subtitle">
+        Login once with your name & phone. We’ll use this to show and manage your listings.
+      </p>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-user"></i>
+            <input
+              type="text"
+              id="name"
+              autocomplete="name"
+              placeholder="e.g. Ramesh Patil"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">WhatsApp / Phone Number</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-phone"></i>
+            <input
+              type="tel"
+              id="phone"
+              autocomplete="tel"
+              placeholder="e.g. 9876543210"
+              required
+            />
+          </div>
+          <small class="field-hint">
+            Used for WhatsApp & Call buttons. Make sure it’s correct.
+          </small>
+        </div>
+
+        <button type="submit" class="btn-primary auth-btn">
+          Continue to Dashboard
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        By continuing, you agree to list only genuine tools & prices.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "/.netlify/functions/krishirent-proxy";
+  </script>
+  <script src="app.js" defer></script>
+  <script src="login.js" defer></script>
+</body>
+</html>
